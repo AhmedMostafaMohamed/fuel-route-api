@@ -1,0 +1,21 @@
+meta {
+  name: Chicago to Denver (POST with options)
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/api/v1/trip/
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "start": "Chicago, IL",
+    "finish": "Denver, CO",
+    "start_fuel": 0.5,
+    "stop_penalty": 10,
+    "corridor_miles": 10
+  }
+}

@@ -1,0 +1,22 @@
+meta {
+  name: Outside USA (error)
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{baseUrl}}/api/v1/trip/?start=New York&finish=London
+  body: none
+  auth: none
+}
+
+params:query {
+  start: New York
+  finish: London
+}
+
+tests {
+  test("status is 400", function() {
+    expect(res.getStatus()).to.equal(400);
+  });
+}

@@ -1,0 +1,32 @@
+meta {
+  name: New York to Los Angeles
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/api/v1/trip/?start=New York, NY&finish=Los Angeles, CA
+  body: none
+  auth: none
+}
+
+params:query {
+  start: New York, NY
+  finish: Los Angeles, CA
+}
+
+tests {
+  test("status is 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+
+  test("has fuel stops and a total cost", function() {
+    const plan = res.getBody().fuel_plan;
+    expect(plan.stops.length).to.be.above(0);
+    expect(plan.total_fuel_cost).to.be.above(0);
+  });
+
+  test("at most one routing call", function() {
+    expect(res.getBody().meta.external_api_calls.routing).to.be.at.most(1);
+  });
+}

@@ -1,0 +1,17 @@
+meta {
+  name: Cheapest fuel only (stop_penalty 0)
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/api/v1/trip/?start=New York, NY&finish=Los Angeles, CA&stop_penalty=0
+  body: none
+  auth: none
+}
+
+params:query {
+  start: New York, NY
+  finish: Los Angeles, CA
+  stop_penalty: 0
+}

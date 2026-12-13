@@ -27,7 +27,7 @@ Optional params: `start_fuel` (0-1, default 0), `stop_penalty` (default 10), `co
 
 The response has a `map_url` that opens the route on a map.
 
-A Postman collection is in `postman/`.
+A Bruno collection is in `bruno/` (open the folder in Bruno and pick the `local` environment).
 
 ## Notes
 

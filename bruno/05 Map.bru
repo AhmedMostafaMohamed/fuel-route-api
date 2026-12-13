@@ -1,0 +1,16 @@
+meta {
+  name: Map
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/api/v1/trip/map/?start=New York, NY&finish=Los Angeles, CA
+  body: none
+  auth: none
+}
+
+params:query {
+  start: New York, NY
+  finish: Los Angeles, CA
+}
